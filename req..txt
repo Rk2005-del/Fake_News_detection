@@ -1,0 +1,11 @@
+Technology Used :- 
+Python
+Pandas
+NumPy
+Scikit-learn
+NLTK 
+Matplotlib
+Seaborn
+Joblib
+Jupyter Notebook / Google Colab
+
