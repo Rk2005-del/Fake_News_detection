@@ -1,11 +1,7 @@
 
 import streamlit as st
 import requests
-from dotenv import load_dotenv
 import os
-
-load_dotenv()
-
 
 API_URL = os.getenv("API_URL_d")
 
@@ -15,22 +11,31 @@ news = st.text_area("Enter news")
 
 if st.button("Predict"):
 
-    response = requests.post(
-        API_URL,
-        json={"text": news}
-    )
+    if not API_URL:
+        st.error("API URL not configured")
 
-    if response.status_code == 200:
-
-        result = response.json()
-
-        prediction = result["prediction"]
-
-        if prediction == 0:
-            st.error("Fake News")
-
-        elif prediction == 1:
-            st.success("Real News")
+    elif not news.strip():
+        st.warning("Please enter news")
 
     else:
-        st.error(response.text)
+        try:
+            response = requests.post(
+                API_URL,
+                json={"text": news},
+                timeout=60
+            )
+
+            if response.status_code == 200:
+
+                result = response.json()
+
+                st.success(
+                    f"Prediction: {result['prediction']}"
+                )
+
+            else:
+                st.error(f"Error: {response.status_code}")
+                st.write(response.text)
+
+        except requests.exceptions.RequestException as e:
+            st.error(f"Connection error: {e}")
