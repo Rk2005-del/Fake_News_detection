@@ -1,11 +1,13 @@
 
 import streamlit as st
 import requests
+from dotenv import load_dotenv
+import os
 
-import streamlit as st
-import requests
+load_dotenv()
 
-API_URL = "http://127.0.0.1:8000/prediction/predict"
+
+API_URL = os.getenv("API_URL_d")
 
 st.title("Fake News Detection")
 
