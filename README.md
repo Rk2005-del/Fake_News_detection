@@ -239,6 +239,6 @@ The project also provides a foundation for developing a more advanced AI-powered
 
 ---
 
-**Author:** [Your Name]
+**Author:** Rohan Koul
 
 **Domain:** Machine Learning | Natural Language Processing | Text Classification
